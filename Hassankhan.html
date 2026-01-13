@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KISWA’S WORLD | Premium Medical & Luxury Advertising</title>
+
+<!-- FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family:Poppins,sans-serif;
+color:#fff;
+overflow-x:hidden;
+background: linear-gradient(135deg,#0b0c10,#1a1c25);
+position:relative;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+position:sticky; top:0; width:100%; z-index:999;
+display:flex; align-items:center; justify-content:space-between;
+padding:18px 10%;
+background:rgba(15,15,15,0.75); backdrop-filter:blur(12px);
+border-bottom:1px solid rgba(255,255,255,0.08); box-shadow:0 8px 25px rgba(0,0,0,0.5);
+transition:0.4s;
+}
+.navbar:hover{background:rgba(15,15,15,0.85);}
+.navbar .logo{
+font-family:'Playfair Display',serif;
+font-size:1.8rem; letter-spacing:2px;
+background:linear-gradient(135deg,#ffb347,#ffd8a8,#ffffff);
+-webkit-background-clip:text; -webkit-text-fill-color:transparent;
+text-shadow:0 0 10px rgba(255,180,70,0.5);
+animation:logoGlow 4s ease-in-out infinite alternate;
+}
+@keyframes logoGlow{
+0%{filter:brightness(1)}
+50%{filter:brightness(1.25)}
+100%{filter:brightness(1)}
+}
+.navbar .nav-links{display:flex; align-items:center; gap:28px;}
+.navbar .nav-links a{color:#ccc; text-decoration:none; font-weight:500; position:relative; transition:0.3s;}
+.navbar .nav-links a::after{content:""; position:absolute; left:0; bottom:-4px; width:0; height:2px; background:#ffb347; transition:0.3s; border-radius:2px;}
+.navbar .nav-links a:hover::after{width:100%;}
+.navbar .cta-btn{
+padding:10px 28px; border-radius:60px;
+background:linear-gradient(135deg,#ffb347,#ffd194); color:#111; font-weight:600;
+text-decoration:none; transition:.3s;
+box-shadow:0 8px 25px rgba(255,180,70,.35);
+}
+.navbar .cta-btn:hover{transform:translateY(-2px); box-shadow:0 15px 35px rgba(255,180,70,.55);}
+
+/* ================= PARTICLES CANVAS ================= */
+#particles-canvas{
+position:fixed; top:0; left:0; width:100%; height:100%; z-index:0; pointer-events:none;
+}
+
+/* ================= HERO ================= */
+.hero{
+position:relative; min-height:100vh;
+display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden;
+background: linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.3)),
+url("https://images.unsplash.com/photo-1580281657527-47b3c9c6a9a4?auto=format&fit=crop&w=1920&q=80") center/cover no-repeat;
+background-attachment: fixed; z-index:1;
+}
+.hero-content{position:relative; z-index:2; max-width:900px; padding:40px;}
+.hero-content p{margin-top:18px; font-size:1.15rem; color:#ddd;}
+.btn{display:inline-block; margin-top:38px; padding:17px 52px; border-radius:60px; background:linear-gradient(135deg,#ffb347,#ffd194); color:#111; font-weight:600; text-decoration:none; transition:.45s cubic-bezier(.4,0,.2,1); box-shadow:0 15px 40px rgba(255,180,70,.35);}
+.btn:hover{transform:translateY(-4px); box-shadow:0 28px 65px rgba(255,180,70,.55);}
+
+/* ================= ANIMATED LOGO ================= */
+.animated-logo{
+font-family:'Playfair Display',serif; font-size:5rem; letter-spacing:3px;
+background: linear-gradient(135deg,#ffb347,#ffd8a8,#ffffff);
+-webkit-background-clip: text; -webkit-text-fill-color: transparent;
+text-shadow:0 0 15px rgba(255,180,70,0.4);
+animation:logoPulse 4s ease-in-out infinite;
+display:inline-block; position:relative;
+}
+.animated-logo::after{
+content:""; position:absolute; top:-15px; left:-15px; width:calc(100%+30px); height:calc(100%+30px);
+background:radial-gradient(circle,#ffb34740,#ffb34700); border-radius:50%;
+filter:blur(24px); opacity:0.45; animation:glowPulse 4s ease-in-out infinite;
+}
+@keyframes logoPulse{
+0% {transform:scale(1) rotate(0deg); filter: brightness(1);}
+25% {transform:scale(1.05) rotate(1deg); filter: brightness(1.15);}
+50% {transform:scale(1.1) rotate(0deg); filter: brightness(1.25);}
+75% {transform:scale(1.05) rotate(-1deg); filter: brightness(1.15);}
+100% {transform:scale(1) rotate(0deg); filter: brightness(1);}
+}
+@keyframes glowPulse{
+0%,100%{opacity:0.35; transform:scale(1);}
+50%{opacity:0.55; transform:scale(1.1);}
+}
+
+/* ================= SECTIONS ================= */
+section{padding:120px 10%}
+h2{font-family:'Playfair Display',serif; font-size:2.7rem;margin-bottom:14px;color:#fff;}
+p{color:#ccc;line-height:1.9}
+.divider{width:120px;height:2px;margin:26px auto 44px;background:linear-gradient(90deg,transparent,#ffb347,transparent);}
+
+/* CARDS */
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:38px;}
+.card{
+background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.01));
+padding:48px;border-radius:32px;
+backdrop-filter:blur(26px); border:1px solid rgba(255,255,255,.08);
+transition:.55s cubic-bezier(.4,0,.2,1);
+text-align:center;color:#fff;
+position:relative;overflow:hidden;
+}
+.card i{font-size:40px;color:#ffb347;margin-bottom:20px;}
+.card::before{
+content:"";position:absolute;top:0;left:0;width:100%;height:100%;
+background:linear-gradient(120deg,rgba(255,255,255,.02),rgba(255,255,255,.06),rgba(255,255,255,.02));
+transform:translateX(-100%);transition:.7s;
+}
+.card:hover::before{transform:translateX(100%);}
+.card:hover{transform:translateY(-12px);box-shadow:0 35px 80px rgba(0,0,0,.6);}
+
+/* PROFESSIONAL SERVICES */
+.services{background:linear-gradient(135deg,rgba(0,0,0,.6),rgba(0,0,0,.4));padding:80px 10%;border-radius:40px;margin:80px 0;}
+
+/* CAMPAIGN HIGHLIGHTS */
+.campaigns{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:28px; margin-top:40px;}
+.campaigns .card{background:rgba(255,255,255,.05); padding:40px; border-radius:28px; backdrop-filter:blur(18px); border:1px solid rgba(255,255,255,.08); text-align:center; position:relative; overflow:hidden; transition:.45s;}
+.campaigns .card i{font-size:50px;color:#ffb347;margin-bottom:16px; position:relative; z-index:2; animation:iconGlow 2.5s infinite alternate;}
+.campaigns .card::after{content:""; position:absolute; top:0; left:0; width:100%; height:100%; background:radial-gradient(circle,#ffb34720,#ffb34700); opacity:0.25; transform:scale(0); transition:0.6s; border-radius:50%; z-index:1;}
+.campaigns .card:hover::after{transform:scale(1.6);opacity:0.35;}
+@keyframes iconGlow{
+0%{text-shadow:0 0 5px #ffb347,0 0 15px #ffb34733}
+50%{text-shadow:0 0 10px #ffb347,0 0 25px #ffb34755}
+100%{text-shadow:0 0 5px #ffb347,0 0 15px #ffb34733}
+}
+.campaigns .card strong{color:#ffb347; display:block; font-size:1.2rem;margin-bottom:10px;}
+
+/* LEAD FORM */
+.cta{padding:95px;border-radius:48px; background:linear-gradient(135deg,rgba(255,180,70,.15),rgba(255,255,255,.05)),url("https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1920&q=80") center/cover fixed; border:1px solid rgba(255,255,255,.08); backdrop-filter:blur(18px); text-align:center; box-shadow:0 15px 40px rgba(0,0,0,.5);}
+form{max-width:560px;margin:0 auto;font-family:Inter,sans-serif;}
+input,select{width:100%;padding:16px 20px;margin-bottom:20px;border-radius:16px;border:none;background:rgba(255,255,255,.08);color:#fff;font-size:.95rem;outline:none;transition:.3s;}
+input:focus,select:focus{background:rgba(255,255,255,.12);}
+input::placeholder{color:#aaa;}
+select option{color:#111;background:#fff;}
+button{width:100%;padding:17px;border-radius:60px;border:none;background:linear-gradient(135deg,#ffb347,#ffd194);font-weight:600;cursor:pointer;transition:.3s;}
+button:hover{transform:translateY(-2px);}
+
+/* PREMIUM FOOTER */
+footer{padding:50px 10%; text-align:center; background:linear-gradient(135deg,#0c0d12,#1b1c22); color:#ccc; font-family:'Playfair Display',serif; border-top:1px solid rgba(255,255,255,.08); border-radius:20px 20px 0 0; position:relative; overflow:hidden;}
+footer::before{content:""; position:absolute; top:0; left:0; width:100%; height:100%; background:radial-gradient(circle,#ffb34720,#ffb34700); z-index:1;}
+.footer-container{position:relative; z-index:2; display:flex; flex-wrap:wrap; justify-content:center; gap:15px; margin-bottom:12px;}
+.footer-container a{color:#ffb347; text-decoration:none; display:flex; align-items:center; gap:8px; padding:10px 16px; border-radius:14px; background:rgba(255,255,255,.05); font-weight:500; transition:.3s;}
+.footer-container a:hover{background:rgba(255,180,70,.2); color:#fff; transform:translateY(-2px);}
+
+/* ANIMATION */
+.fade{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.4,0,.2,1);}
+.fade.show{opacity:1;transform:none;}
+
+@media(max-width:768px){
+.hero-content p{font-size:1rem;}
+section{padding:80px 7%;}
+.navbar{flex-direction:column; gap:12px; padding:12px 7%;}
+.navbar .nav-links{flex-wrap:wrap; gap:12px;}
+.footer-container{flex-direction:column; gap:12px;}
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<div class="navbar fade">
+  <div class="logo">KISWA’S WORLD</div>
+  <div class="nav-links">
+    <a href="#hero">Home</a>
+    <a href="#services">Services</a>
+    <a href="#campaigns">Campaigns</a>
+    <a href="#lead">Contact</a>
+  </div>
+  <a href="#lead" class="cta-btn">Request Strategy</a>
+</div>
+
+<div id="hero" class="hero">
+<div class="hero-content fade">
+<h1 class="animated-logo">KISWA’S WORLD</h1>
+<p>Medical Authority × Luxury Branding<br>Policy-Safe Facebook & Google Ads</p>
+<a href="#lead" class="btn">Request Strategy</a>
+</div>
+</div>
+
+<section class="fade">
+<h2>Why High-Trust Brands Choose Us</h2>
+<div class="divider"></div>
+<div class="cards">
+<div class="card"><i class="fa-solid fa-heart-pulse"></i>Medical-Safe Advertising</div>
+<div class="card"><i class="fa-solid fa-gem"></i>Luxury Brand Positioning</div>
+<div class="card"><i class="fa-solid fa-chart-line"></i>Conversion-Driven Systems</div>
+</div>
+</section>
+
+<section id="services" class="fade services">
+<h2>Our Expertise</h2>
+<div class="divider"></div>
+<div class="cards">
+<div class="card"><i class="fa-solid fa-stethoscope"></i>Clinic & Medical Branding</div>
+<div class="card"><i class="fa-solid fa-swatchbook"></i>Premium Product Design</div>
+<div class="card"><i class="fa-solid fa-bullseye"></i>Conversion-Focused Strategy</div>
+</div>
+</section>
+
+<section id="campaigns" class="fade">
+<h2>Campaign Highlights</h2>
+<div class="divider"></div>
+<div class="campaigns">
+<div class="card"><i class="fa-solid fa-arrow-up-right-dots"></i><strong>High-Trust Funnels</strong>CTR ↑ 64% • Zero ad rejections</div>
+<div class="card"><i class="fa-solid fa-shield-halved"></i><strong>Policy-Safe Ads</strong>Fully compliant with Facebook & Google</div>
+<div class="card"><i class="fa-solid fa-gem"></i><strong>Luxury Launches</strong>Premium visuals & high engagement</div>
+</div>
+</section>
+
+<section id="lead" class="fade">
+<div class="cta">
+<h2>Request a Private Strategy Call</h2>
+<p>No false claims • Fully policy-safe • Built for scale</p>
+<form id="leadForm">
+<input type="text" name="name" placeholder="Your Name" required>
+<input type="email" name="email" placeholder="Email Address" required>
+<select name="business" required>
+<option value="">Select Business Type</option>
+<option>Medical / Clinic</option>
+<option>Supplement / Product</option>
+<option>Luxury Brand</option>
+<option>Healthcare Tech</option>
+<option>Pharmacy / Retail</option>
+<option>Wellness / Spa</option>
+<option>Cosmetics / Beauty</option>
+<option>Fitness / Gym</option>
+<option>Other</option>
+</select>
+<button type="submit">Submit Request</button>
+</form>
+</div>
+</section>
+
+<footer class="fade">
+  <div class="footer-container">
+    <a href="https://www.instagram.com/kiswa_writtes?igsh=YXM3Z3l3enp2ajky" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+    <a href="https://wa.me/923172137200" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp: +92 317 2137200</a>
+  </div>
+  <p>© 2026 <strong>KISWA’S WORLD</strong> — Premium Medical & Luxury Advertising</p>
+</footer>
+
+<script>
+// Fade animation
+const obs=new IntersectionObserver(e=>{e.forEach(x=>x.isIntersecting&&x.target.classList.add("show"))},{threshold:.2});
+document.querySelectorAll(".fade").forEach(el=>obs.observe(el));
+
+// WhatsApp Auto-send
+document.getElementById('leadForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = this.name.value.trim();
+  const email = this.email.value.trim();
+  const business = this.business.value;
+  if(!name || !email || !business) return;
+  const message = `Hello KISWA’S WORLD!%0AName: ${name}%0AEmail: ${email}%0ABusiness Type: ${business}`;
+  const whatsappNumber = "923172137200";
+  window.open(`https://wa.me/${whatsappNumber}?text=${message}`,'_blank');
+});
+
+// Particles
+const canvas=document.getElementById('particles-canvas');
+const ctx=canvas.getContext('2d');
+let w,h;
+function resize(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight;}
+window.addEventListener('resize',resize);resize();
+class Particle{
+constructor(){this.x=Math.random()*w;this.y=Math.random()*h;this.r=Math.random()*2+1;this.dx=(Math.random()-0.5)*0.8;this.dy=(Math.random()-0.5)*0.8;}
+update(){this.x+=this.dx;this.y+=this.dy;if(this.x<0||this.x>w)this.dx*=-1;if(this.y<0||this.y>h)this.dy*=-1;this.draw();}
+draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle='rgba(255,180,70,0.4)';ctx.fill();}
+}
+let particles=[];
+for(let i=0;i<120;i++)particles.push(new Particle());
+function animate(){ctx.clearRect(0,0,w,h);particles.forEach(p=>p.update());requestAnimationFrame(animate);}
+animate();
+</script>
+</body>
+</html>
